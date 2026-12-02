@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "name": "CNN classifier",
+  "nodes": [
+    {"id":"image","type":"Input","attrs":{"shape":[null,1,28,28]}},
+    {"id":"conv","type":"Conv2D","attrs":{"out_channels":16,"kernel_size":3,"padding":1}},
+    {"id":"activation","type":"ReLU","attrs":{}},
+    {"id":"pool","type":"MaxPool2D","attrs":{"kernel_size":2}},
+    {"id":"flatten","type":"Flatten","attrs":{}},
+    {"id":"classifier","type":"Linear","attrs":{"out_features":10}},
+    {"id":"logits","type":"Output","attrs":{}}
+  ],
+  "edges": [
+    {"from":{"node":"image","port":"out"},"to":{"node":"conv","port":"in"}},
+    {"from":{"node":"conv","port":"out"},"to":{"node":"activation","port":"in"}},
+    {"from":{"node":"activation","port":"out"},"to":{"node":"pool","port":"in"}},
+    {"from":{"node":"pool","port":"out"},"to":{"node":"flatten","port":"in"}},
+    {"from":{"node":"flatten","port":"out"},"to":{"node":"classifier","port":"in"}},
+    {"from":{"node":"classifier","port":"out"},"to":{"node":"logits","port":"in"}}
+  ]
+}

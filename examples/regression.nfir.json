@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "name": "Synthetic regression",
+  "nodes": [
+    {"id":"x","type":"Input","attrs":{"shape":[null,1]}},
+    {"id":"affine","type":"Linear","attrs":{"out_features":1}},
+    {"id":"y","type":"Output","attrs":{}}
+  ],
+  "edges": [
+    {"from":{"node":"x","port":"out"},"to":{"node":"affine","port":"in"}},
+    {"from":{"node":"affine","port":"out"},"to":{"node":"y","port":"in"}}
+  ]
+}

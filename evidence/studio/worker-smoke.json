@@ -1,0 +1,60 @@
+{
+  "run": {
+    "status": "COMPLETED",
+    "dataset": "xor",
+    "graph_digest": "d780859abf407a2230ef72727212345f114762a65d57d862246065725ccd61d1",
+    "config": {
+      "task": "binary",
+      "optimizer": "adam",
+      "learning_rate": 0.05,
+      "epochs": 500,
+      "batch_size": 4,
+      "dataset": "xor",
+      "device": "cpu",
+      "seed": 42
+    },
+    "latest_epoch": {
+      "epoch": 500,
+      "train": {
+        "loss": 0.00022758645354770124,
+        "sample_count": 4,
+        "accuracy": 1.0,
+        "mae": null
+      },
+      "validation": null
+    },
+    "result": {
+      "epochs_completed": 500,
+      "batches_completed": 500,
+      "metrics": {
+        "loss": 0.0002269265678478405,
+        "sample_count": 4,
+        "accuracy": 1.0,
+        "mae": null
+      },
+      "metric_split": "training_fixture"
+    }
+  },
+  "cancel": {
+    "status": "CANCELLED",
+    "dataset": "regression",
+    "graph_digest": "afe38cb3a0d305fbf12dd589b636a94d2757bf54607d1367e40f31c93ab08ab1",
+    "config": {
+      "task": "regression",
+      "optimizer": "sgd",
+      "learning_rate": 0.05,
+      "epochs": 1000,
+      "batch_size": 32,
+      "dataset": "regression",
+      "device": "cpu",
+      "seed": 42
+    },
+    "latest_epoch": null,
+    "result": {
+      "epochs_completed": 0,
+      "batches_completed": 0,
+      "metrics": null,
+      "metric_split": null
+    }
+  }
+}

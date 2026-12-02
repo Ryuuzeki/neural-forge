@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "name": "Residual branch",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "Input",
+      "attrs": {
+        "shape": [
+          null,
+          8
+        ]
+      }
+    },
+    {
+      "id": "dense",
+      "type": "Linear",
+      "attrs": {
+        "out_features": 8
+      }
+    },
+    {
+      "id": "relu",
+      "type": "ReLU",
+      "attrs": {}
+    },
+    {
+      "id": "merge",
+      "type": "Add",
+      "attrs": {}
+    },
+    {
+      "id": "y",
+      "type": "Output",
+      "attrs": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "x",
+        "port": "out"
+      },
+      "to": {
+        "node": "dense",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "dense",
+        "port": "out"
+      },
+      "to": {
+        "node": "relu",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "x",
+        "port": "out"
+      },
+      "to": {
+        "node": "merge",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "relu",
+        "port": "out"
+      },
+      "to": {
+        "node": "merge",
+        "port": "b"
+      }
+    },
+    {
+      "from": {
+        "node": "merge",
+        "port": "out"
+      },
+      "to": {
+        "node": "y",
+        "port": "in"
+      }
+    }
+  ]
+}

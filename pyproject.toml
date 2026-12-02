@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-forge"
+version = "0.1.0"
+description = "Local-first tools for working with Neural Forge Intermediate Representation"
+requires-python = ">=3.11,<3.12"
+dependencies = ["fastapi==0.157.0", "jsonschema==4.25.1", "uvicorn==0.41.0"]
+
+[project.scripts]
+nf = "neural_forge.cli:main"
+
+[dependency-groups]
+cpu = ["numpy==2.4.6", "torch==2.10.0"]
+cuda = [
+    "numpy==2.4.6; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "torch==2.10.0; sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+dev = ["httpx==0.28.1", "pytest==8.4.2", "pytest-cov==7.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"neural_forge.graph" = ["*.json"]
+
+[tool.uv]
+required-version = ">=0.10.0"
+default-groups = ["cpu", "dev"]
+environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+conflicts = [[{ group = "cpu" }, { group = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", group = "cpu" },
+    { index = "pytorch-cu128", group = "cuda" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
+markers = ["cuda: requires an available CUDA device"]
+
+[tool.coverage.run]
+branch = true
+source = ["neural_forge"]
+relative_files = true

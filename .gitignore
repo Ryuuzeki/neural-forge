@@ -1,0 +1,14 @@
+.venv*/
+.neural-forge/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage*
+test-results/
+build/
+dist/
+node_modules/
+*.tsbuildinfo

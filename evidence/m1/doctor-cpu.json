@@ -1,0 +1,1 @@
+{"python":"3.11.18","platform":{"system":"Windows","machine":"AMD64","logical_cpu_count":12},"torch":"2.10.0+cpu","cpu":{"smoke":"pass"},"cuda":{"build":null,"available":false,"device_count":0,"devices":[],"smoke":"not_run"},"ok":true,"diagnostics":[]}

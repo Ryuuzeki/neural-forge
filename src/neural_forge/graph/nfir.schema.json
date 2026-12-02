@@ -1,0 +1,1315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Neural Forge Intermediate Representation v1.0",
+  "description": "NFIR graph wire format. The parser also checks unique node IDs and the Input element budget.",
+  "$ref": "#/$defs/graph_structure",
+  "properties": {
+    "nodes": {
+      "items": {
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "AdaptiveAvgPool1D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_AdaptiveAvgPool1D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "AdaptiveAvgPool2D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_AdaptiveAvgPool2D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Add"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Add"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "AvgPool1D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_AvgPool1D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "AvgPool2D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_AvgPool2D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "BatchNorm1D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_BatchNorm1D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "BatchNorm2D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_BatchNorm2D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Concat"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Concat"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Conv1D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Conv1D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Conv2D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Conv2D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Dropout"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Dropout"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Flatten"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Flatten"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "GELU"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_GELU"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Input"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Input"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LayerNorm"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_LayerNorm"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LazyLinear"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_LazyLinear"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "LeakyReLU"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_LeakyReLU"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Linear"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Linear"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "MaxPool1D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_MaxPool1D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "MaxPool2D"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_MaxPool2D"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Output"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Output"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "ReLU"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_ReLU"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Reshape"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Reshape"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Sigmoid"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Sigmoid"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Softmax"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Softmax"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Split"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Split"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Tanh"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Tanh"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "Transpose"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "attrs": {
+                  "$ref": "#/$defs/attrs_Transpose"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "type": {
+                "const": "Input"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "type": {
+                "const": "Output"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "spatial_1d_1": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      ]
+    },
+    "spatial_1d_0": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 1
+        }
+      ]
+    },
+    "spatial_2d_1": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "spatial_2d_0": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "non_batch_axis": {
+      "type": "integer",
+      "enum": [
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        3
+      ]
+    },
+    "attrs_Input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape"
+      ],
+      "properties": {
+        "shape": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "type": "null"
+            }
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "dtype": {
+          "enum": [
+            "float32",
+            "float64"
+          ],
+          "default": "float32"
+        }
+      }
+    },
+    "attrs_Output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "attrs_Linear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "out_features"
+      ],
+      "properties": {
+        "out_features": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bias": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_LazyLinear": {
+      "$ref": "#/$defs/attrs_Linear"
+    },
+    "attrs_ReLU": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "attrs_GELU": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approximate": {
+          "enum": [
+            "none",
+            "tanh"
+          ],
+          "default": "none"
+        }
+      }
+    },
+    "attrs_Sigmoid": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "attrs_Tanh": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "attrs_LeakyReLU": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "negative_slope": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.01
+        }
+      }
+    },
+    "attrs_Softmax": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dim"
+      ],
+      "properties": {
+        "dim": {
+          "$ref": "#/$defs/non_batch_axis"
+        }
+      }
+    },
+    "attrs_Conv1D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "out_channels",
+        "kernel_size"
+      ],
+      "properties": {
+        "out_channels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kernel_size": {
+          "$ref": "#/$defs/spatial_1d_1"
+        },
+        "stride": {
+          "$ref": "#/$defs/spatial_1d_1",
+          "default": 1
+        },
+        "padding": {
+          "$ref": "#/$defs/spatial_1d_0",
+          "default": 0
+        },
+        "dilation": {
+          "$ref": "#/$defs/spatial_1d_1",
+          "default": 1
+        },
+        "groups": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "bias": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_MaxPool1D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kernel_size"
+      ],
+      "properties": {
+        "kernel_size": {
+          "$ref": "#/$defs/spatial_1d_1"
+        },
+        "stride": {
+          "$ref": "#/$defs/spatial_1d_1"
+        },
+        "padding": {
+          "$ref": "#/$defs/spatial_1d_0",
+          "default": 0
+        },
+        "ceil_mode": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        },
+        "dilation": {
+          "$ref": "#/$defs/spatial_1d_1",
+          "default": 1
+        },
+        "return_indices": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        }
+      }
+    },
+    "attrs_AvgPool1D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kernel_size"
+      ],
+      "properties": {
+        "kernel_size": {
+          "$ref": "#/$defs/spatial_1d_1"
+        },
+        "stride": {
+          "$ref": "#/$defs/spatial_1d_1"
+        },
+        "padding": {
+          "$ref": "#/$defs/spatial_1d_0",
+          "default": 0
+        },
+        "ceil_mode": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        },
+        "count_include_pad": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_AdaptiveAvgPool1D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "output_size"
+      ],
+      "properties": {
+        "output_size": {
+          "$ref": "#/$defs/spatial_1d_1"
+        }
+      }
+    },
+    "attrs_BatchNorm1D": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1e-05
+        },
+        "momentum": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.1,
+          "maximum": 1
+        },
+        "affine": {
+          "type": "boolean",
+          "default": true
+        },
+        "track_running_stats": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_Conv2D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "out_channels",
+        "kernel_size"
+      ],
+      "properties": {
+        "out_channels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kernel_size": {
+          "$ref": "#/$defs/spatial_2d_1"
+        },
+        "stride": {
+          "$ref": "#/$defs/spatial_2d_1",
+          "default": 1
+        },
+        "padding": {
+          "$ref": "#/$defs/spatial_2d_0",
+          "default": 0
+        },
+        "dilation": {
+          "$ref": "#/$defs/spatial_2d_1",
+          "default": 1
+        },
+        "groups": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "bias": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_MaxPool2D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kernel_size"
+      ],
+      "properties": {
+        "kernel_size": {
+          "$ref": "#/$defs/spatial_2d_1"
+        },
+        "stride": {
+          "$ref": "#/$defs/spatial_2d_1"
+        },
+        "padding": {
+          "$ref": "#/$defs/spatial_2d_0",
+          "default": 0
+        },
+        "ceil_mode": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        },
+        "dilation": {
+          "$ref": "#/$defs/spatial_2d_1",
+          "default": 1
+        },
+        "return_indices": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        }
+      }
+    },
+    "attrs_AvgPool2D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kernel_size"
+      ],
+      "properties": {
+        "kernel_size": {
+          "$ref": "#/$defs/spatial_2d_1"
+        },
+        "stride": {
+          "$ref": "#/$defs/spatial_2d_1"
+        },
+        "padding": {
+          "$ref": "#/$defs/spatial_2d_0",
+          "default": 0
+        },
+        "ceil_mode": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        },
+        "count_include_pad": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_AdaptiveAvgPool2D": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "output_size"
+      ],
+      "properties": {
+        "output_size": {
+          "$ref": "#/$defs/spatial_2d_1"
+        }
+      }
+    },
+    "attrs_BatchNorm2D": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1e-05
+        },
+        "momentum": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.1,
+          "maximum": 1
+        },
+        "affine": {
+          "type": "boolean",
+          "default": true
+        },
+        "track_running_stats": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_Dropout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "p": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.5,
+          "exclusiveMaximum": 1
+        },
+        "inplace": {
+          "type": "boolean",
+          "const": false,
+          "default": false
+        }
+      }
+    },
+    "attrs_LayerNorm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normalized_shape"
+      ],
+      "properties": {
+        "normalized_shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "eps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1e-05
+        },
+        "elementwise_affine": {
+          "type": "boolean",
+          "default": true
+        },
+        "bias": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "attrs_Flatten": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_dim": {
+          "$ref": "#/$defs/non_batch_axis",
+          "default": 1
+        },
+        "end_dim": {
+          "$ref": "#/$defs/non_batch_axis",
+          "default": -1
+        }
+      }
+    },
+    "attrs_Reshape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape"
+      ],
+      "properties": {
+        "shape": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "const": -1,
+                "type": "integer"
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "contains": {
+            "const": -1
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      }
+    },
+    "attrs_Transpose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dim0",
+        "dim1"
+      ],
+      "properties": {
+        "dim0": {
+          "$ref": "#/$defs/non_batch_axis"
+        },
+        "dim1": {
+          "$ref": "#/$defs/non_batch_axis"
+        }
+      }
+    },
+    "attrs_Add": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "attrs_Concat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "axis",
+        "inputs_count"
+      ],
+      "properties": {
+        "axis": {
+          "$ref": "#/$defs/non_batch_axis"
+        },
+        "inputs_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        }
+      }
+    },
+    "attrs_Split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "axis",
+        "sizes"
+      ],
+      "properties": {
+        "axis": {
+          "$ref": "#/$defs/non_batch_axis"
+        },
+        "sizes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 16
+        }
+      }
+    },
+    "node_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "port"
+      ],
+      "properties": {
+        "node": {
+          "$ref": "#/$defs/node_id"
+        },
+        "port": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "[\ud800-\udfff]"
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/endpoint"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "attrs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/node_id"
+        },
+        "type": {
+          "enum": [
+            "AdaptiveAvgPool1D",
+            "AdaptiveAvgPool2D",
+            "Add",
+            "AvgPool1D",
+            "AvgPool2D",
+            "BatchNorm1D",
+            "BatchNorm2D",
+            "Concat",
+            "Conv1D",
+            "Conv2D",
+            "Dropout",
+            "Flatten",
+            "GELU",
+            "Input",
+            "LayerNorm",
+            "LazyLinear",
+            "LeakyReLU",
+            "Linear",
+            "MaxPool1D",
+            "MaxPool2D",
+            "Output",
+            "ReLU",
+            "Reshape",
+            "Sigmoid",
+            "Softmax",
+            "Split",
+            "Tanh",
+            "Transpose"
+          ]
+        },
+        "attrs": {
+          "type": "object"
+        }
+      }
+    },
+    "graph_structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "name",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        }
+      }
+    }
+  }
+}

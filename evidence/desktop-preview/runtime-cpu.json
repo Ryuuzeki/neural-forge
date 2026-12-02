@@ -1,0 +1,55 @@
+{
+  "host": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "kernel": "10.0.26200"
+  },
+  "profile": "local_internal_cpu",
+  "status": "PASS",
+  "pack": {
+    "manifest_sha256": "cae5acf74039aada9cbc9bdd5052673b9d7c1fe015189e7a2032fe5c082b41b0",
+    "wheel_lock_digest": "4deb6ecbb9458cbff9bd94e2cddbe32caf7b71f2657948abf3f3fdbe4f621fb5",
+    "files": 3220,
+    "wheels": 29,
+    "bytes": 197955525
+  },
+  "runtime": {
+    "app_version": "0.1.0",
+    "arch": "AMD64",
+    "engine_abi": "nfir-1.0",
+    "health": {
+      "backward": true,
+      "device": "cpu",
+      "forward_shape": [
+        2,
+        1
+      ],
+      "parameter_count": 3,
+      "python_version": "3.11.18",
+      "torch_version": "2.10.0+cpu"
+    },
+    "health_status": "READY",
+    "installed_at": "2026-12-02T04:56:58.725605+00:00",
+    "os": "Windows",
+    "pack_digest": "cae5acf74039aada9cbc9bdd5052673b9d7c1fe015189e7a2032fe5c082b41b0",
+    "python_version": "3.11.18",
+    "runtime_id": "5a9cc8deb60a4468a4b561b1ef1ed32d",
+    "schema": 1,
+    "supported_devices": [
+      "cpu"
+    ],
+    "wheel_lock_digest": "4deb6ecbb9458cbff9bd94e2cddbe32caf7b71f2657948abf3f3fdbe4f621fb5",
+    "base_is_local_to_managed_runtime": true,
+    "application_is_installed_from_wheel": true
+  },
+  "checks": {
+    "package_install": "offline_hashed_wheels",
+    "offline_dependency_check": "PASS",
+    "nf050_regressions": {
+      "passed": 14
+    },
+    "clean_vm": "NOT RUN",
+    "code_signing": "NOT RUN",
+    "cuda": "NOT RUN"
+  }
+}

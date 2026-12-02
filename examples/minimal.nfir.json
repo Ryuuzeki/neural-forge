@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "name": "Minimal pass-through",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "Input",
+      "attrs": {
+        "shape": [
+          null,
+          2
+        ]
+      }
+    },
+    {
+      "id": "y",
+      "type": "Output",
+      "attrs": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "x",
+        "port": "out"
+      },
+      "to": {
+        "node": "y",
+        "port": "in"
+      }
+    }
+  ]
+}

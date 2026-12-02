@@ -1,0 +1,87 @@
+{
+  "version": {
+    "version_id": "40ea744e3cc2e4df3fe9d47cdac1012c6a79505a0b462fa429572bffd25ea6c5",
+    "manifest_digest": "40ea744e3cc2e4df3fe9d47cdac1012c6a79505a0b462fa429572bffd25ea6c5",
+    "name": "Reproducible regression fixture",
+    "source_digest": "b00bba5665728bd8abb9ec52441d6fa2d782cfc3e92e693f5e5e16db59ce7420",
+    "source_bytes": 274,
+    "sample_count": 25,
+    "classes": [],
+    "feature_columns": [
+      "x"
+    ],
+    "target_column": "y",
+    "task": "regression",
+    "group_column": null,
+    "time_column": null,
+    "license": null,
+    "created_at": "2026-12-02T04:36:20.828948+00:00"
+  },
+  "split": {
+    "split_id": "c010bccae44f8490429337cd61f4eb8aa555a90b8334702f2c358f10aa797c7d",
+    "version_id": "40ea744e3cc2e4df3fe9d47cdac1012c6a79505a0b462fa429572bffd25ea6c5",
+    "method": "random",
+    "seed": 42,
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "train_count": 17,
+    "val_count": 4,
+    "test_count": 4
+  },
+  "transform": {
+    "transform_id": "d9e01ed03141f6dc4f75905b5acbbd860598cc1e27b8bc193797ca68eb17b759",
+    "fitted_digest": "d9e01ed03141f6dc4f75905b5acbbd860598cc1e27b8bc193797ca68eb17b759",
+    "version_id": "40ea744e3cc2e4df3fe9d47cdac1012c6a79505a0b462fa429572bffd25ea6c5",
+    "fit_split_id": "c010bccae44f8490429337cd61f4eb8aa555a90b8334702f2c358f10aa797c7d",
+    "fit_train_ids_digest": "8ae39667b6e17331c5861c77a4f44b9407316bf26cf203149e9a58667b12cd50",
+    "imputation": "error",
+    "standardize": true,
+    "constant_columns": 0
+  },
+  "run": {
+    "status": "COMPLETED",
+    "graph_digest": "afe38cb3a0d305fbf12dd589b636a94d2757bf54607d1367e40f31c93ab08ab1",
+    "config": {
+      "version_id": "40ea744e3cc2e4df3fe9d47cdac1012c6a79505a0b462fa429572bffd25ea6c5",
+      "split_id": "c010bccae44f8490429337cd61f4eb8aa555a90b8334702f2c358f10aa797c7d",
+      "transform_id": "d9e01ed03141f6dc4f75905b5acbbd860598cc1e27b8bc193797ca68eb17b759",
+      "source_digest": "b00bba5665728bd8abb9ec52441d6fa2d782cfc3e92e693f5e5e16db59ce7420",
+      "fit_train_ids_digest": "8ae39667b6e17331c5861c77a4f44b9407316bf26cf203149e9a58667b12cd50",
+      "train_count": 17,
+      "val_count": 4,
+      "test_count": 4,
+      "dataset": "managed_csv",
+      "device": "cpu",
+      "seed": 42,
+      "epochs": 50,
+      "batch_size": 32,
+      "optimizer": "adam",
+      "learning_rate": 0.01,
+      "task": "regression"
+    },
+    "latest_epoch": {
+      "epoch": 50,
+      "train": {
+        "loss": 0.0381966158747673,
+        "sample_count": 17,
+        "accuracy": null,
+        "mae": 0.18456059825770996
+      },
+      "validation": {
+        "loss": 0.04737187549471855,
+        "sample_count": 4,
+        "accuracy": null,
+        "mae": 0.198774553835392
+      }
+    },
+    "result": {
+      "epochs_completed": 50,
+      "batches_completed": 50,
+      "metrics": null,
+      "metric_split": null
+    }
+  }
+}

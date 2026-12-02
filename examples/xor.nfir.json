@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "name": "XOR classifier",
+  "nodes": [
+    {"id":"x","type":"Input","attrs":{"shape":[null,2]}},
+    {"id":"hidden","type":"Linear","attrs":{"out_features":8}},
+    {"id":"activation","type":"Tanh","attrs":{}},
+    {"id":"head","type":"Linear","attrs":{"out_features":1}},
+    {"id":"y","type":"Output","attrs":{}}
+  ],
+  "edges": [
+    {"from":{"node":"x","port":"out"},"to":{"node":"hidden","port":"in"}},
+    {"from":{"node":"hidden","port":"out"},"to":{"node":"activation","port":"in"}},
+    {"from":{"node":"activation","port":"out"},"to":{"node":"head","port":"in"}},
+    {"from":{"node":"head","port":"out"},"to":{"node":"y","port":"in"}}
+  ]
+}

@@ -1,0 +1,3 @@
+/.cache/
+/src-tauri/gen/
+/src-tauri/target/

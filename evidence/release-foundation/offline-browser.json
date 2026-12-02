@@ -1,0 +1,14 @@
+{
+  "runtime": "managed_cpu",
+  "browser": "Chrome",
+  "readiness": "READY_CPU",
+  "optional_cuda": "NOT_REQUESTED",
+  "privacy_preference_survived_reload": true,
+  "diagnostic_export_matches_preview": true,
+  "diagnostic_sha256": "b05e512f697f7ad25df0a9889b87e381d89e88ce03441496b3b43e4da9423f47",
+  "draft_save_reopen": true,
+  "xor_epochs": 2,
+  "python_zip_download": true,
+  "browser_external_requests": 0,
+  "python_guard_external_attempts": 0
+}

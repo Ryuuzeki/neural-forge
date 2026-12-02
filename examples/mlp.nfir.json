@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "name": "MLP classifier",
+  "nodes": [
+    {
+      "id": "x",
+      "type": "Input",
+      "attrs": {
+        "shape": [
+          null,
+          784
+        ],
+        "dtype": "float32"
+      }
+    },
+    {
+      "id": "fc1",
+      "type": "Linear",
+      "attrs": {
+        "out_features": 128
+      }
+    },
+    {
+      "id": "a1",
+      "type": "ReLU",
+      "attrs": {}
+    },
+    {
+      "id": "fc2",
+      "type": "Linear",
+      "attrs": {
+        "out_features": 10
+      }
+    },
+    {
+      "id": "y",
+      "type": "Output",
+      "attrs": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "x",
+        "port": "out"
+      },
+      "to": {
+        "node": "fc1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "fc1",
+        "port": "out"
+      },
+      "to": {
+        "node": "a1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "a1",
+        "port": "out"
+      },
+      "to": {
+        "node": "fc2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "fc2",
+        "port": "out"
+      },
+      "to": {
+        "node": "y",
+        "port": "in"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "managed_test": true,
+  "loopback": true,
+  "health": {
+    "ok": true,
+    "registry_revision": "1.0"
+  },
+  "help_opened": true,
+  "xor_validated": true
+}
