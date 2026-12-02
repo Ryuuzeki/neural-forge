@@ -108,6 +108,10 @@ The recorded Phase 05 Windows x64 validation reports **432 passing Python CPU te
 
 NeuralForge is intended to be free to use, without paid tiers or account activation. It is currently an internal Phase 05 candidate, not a generally available release. Public installer downloads are not yet available.
 
+## Launch preparation
+
+[Launch workspace](docs/launch/README.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
+
 ## Feedback
 
 Authorized repository users can report reproducible bugs, request architecture examples, or suggest usability improvements through [GitHub Issues](https://github.com/Ryuuzeki/neural-forge/issues). Include the environment, expected behavior and a minimal example where possible. Do not attach sensitive datasets or credentials.
